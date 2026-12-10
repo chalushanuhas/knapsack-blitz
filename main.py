@@ -141,7 +141,21 @@ def solve_case(items, cap):
 
 
 def main():
-    data = list(map(int, sys.stdin.buffer.read().split()))
+    import os
+    raw = None
+    out_path = None
+    try:
+        names = [n for n in os.listdir("/input") if n.endswith(".in")]
+    except OSError:
+        names = []
+    if names:
+        name = names[0]
+        with open("/input/" + name, "rb") as f:
+            raw = f.read()
+        out_path = "/output/" + name[:-3] + ".out"
+    else:
+        raw = sys.stdin.buffer.read()
+    data = list(map(int, raw.split()))
     if not data:
         return
     t = data[0]
@@ -160,7 +174,12 @@ def main():
             items.append((data[pos], data[pos + 1]))
             pos += 2
         out.append(str(solve_case(items, cap)))
-    sys.stdout.write("\n".join(out))
+    text = "\n".join(out) + "\n"
+    if out_path:
+        with open(out_path, "w") as f:
+            f.write(text)
+    else:
+        sys.stdout.write(text)
 
 
 if __name__ == "__main__":
